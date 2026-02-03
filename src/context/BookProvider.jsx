@@ -49,9 +49,15 @@ export default function BookProvider({ children }) {
         setBooks(books.filter((b) => b.id !== id));
     };
 
+    const updateBook = (id, updateInfo) => {
+        setBooks(
+            books.map((b) => b.id === id ? { ...b, ...updateInfo } : b)
+        );
+    }
+
     return (
         <BookContext.Provider
-            value={{ books, addBook, toggleRead, removeBook }}
+            value={{ books, addBook, toggleRead, removeBook, updateBook }}
         >
             {children}
         </BookContext.Provider>
